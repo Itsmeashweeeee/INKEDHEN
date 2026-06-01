@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Inked Hen</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: #FFF8F0; color: #2C1A0E; min-height: 100vh; }
+  .hero { background: #2C1A0E; color: #FFF8F0; padding: 3rem 2rem 2.5rem; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 50%, #5C3A1E22 0%, transparent 50%), radial-gradient(circle at 80% 20%, #8B5E3C22 0%, transparent 40%); }
+  .egg-row { font-size: 2rem; letter-spacing: 0.3rem; margin-bottom: 1rem; position: relative; }
+  .site-name { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 700; line-height: 1; position: relative; color: #FFF8F0; }
+  .site-name em { font-style: italic; color: #E8A44A; }
+  .tagline { font-size: 1rem; color: #C8A882; margin-top: 0.75rem; letter-spacing: 0.05em; position: relative; }
+  .badge-row { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; position: relative; }
+  .badge { background: #ffffff18; border: 1px solid #ffffff28; border-radius: 999px; padding: 0.35rem 1rem; font-size: 0.8rem; color: #E8C99A; letter-spacing: 0.03em; }
+  .section { max-width: 680px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+  .flock-intro { background: #FFF8F0; border-bottom: 1px solid #E8D5BC; }
+  .flock-intro h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.75rem; color: #2C1A0E; }
+  .flock-intro p { color: #5C3A1E; line-height: 1.7; font-size: 0.95rem; }
+  .flock-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+  .hen-card { background: #fff; border: 1px solid #E8D5BC; border-radius: 12px; padding: 1rem; text-align: center; }
+  .hen-card.coming-soon { opacity: 0.75; border-style: dashed; }
+  .hen-emoji { font-size: 2rem; margin-bottom: 0.4rem; }
+  .hen-name { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.85rem; color: #2C1A0E; font-weight: 400; }
+  .hen-breed { font-size: 0.72rem; color: #8B6A4A; margin-top: 0.2rem; line-height: 1.5; }
+  .soon-pill { display: inline-block; background: #FDF3E3; border: 1px solid #E8A44A66; border-radius: 999px; font-size: 0.68rem; color: #8B5E1A; padding: 0.15rem 0.6rem; margin-top: 0.4rem; letter-spacing: 0.04em; }
+  .pricing-section { background: #2C1A0E; color: #FFF8F0; }
+  .pricing-section h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 1.25rem; color: #FFF8F0; }
+  .pricing-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .price-card { border: 1px solid #ffffff22; border-radius: 12px; padding: 1.25rem; background: #ffffff0a; }
+  .price-card.featured { border-color: #E8A44A; background: #E8A44A14; }
+  .price-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #C8A882; margin-bottom: 0.5rem; }
+  .price-label.gold { color: #E8A44A; }
+  .price-amount { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #FFF8F0; line-height: 1; }
+  .price-per { font-size: 0.8rem; color: #C8A882; margin-top: 0.25rem; }
+  .price-note { font-size: 0.78rem; color: #C8A882; margin-top: 0.5rem; font-style: italic; }
+  .order-section { background: #FFF8F0; }
+  .order-section h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.4rem; color: #2C1A0E; }
+  .order-subhead { font-size: 0.88rem; color: #8B6A4A; margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1.1rem; }
+  label { display: block; font-size: 0.82rem; font-weight: 500; color: #5C3A1E; margin-bottom: 0.4rem; letter-spacing: 0.02em; }
+  input, select, textarea { width: 100%; padding: 0.65rem 0.9rem; border: 1px solid #D4B896; border-radius: 8px; background: #fff; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: #2C1A0E; transition: border-color 0.2s; appearance: none; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: #E8A44A; box-shadow: 0 0 0 3px #E8A44A22; }
+  textarea { resize: vertical; min-height: 80px; }
+  .radio-group { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .radio-option { position: relative; }
+  .radio-option input[type="radio"] { position: absolute; opacity: 0; width: 0; }
+  .radio-label { display: block; padding: 0.75rem 1rem; border: 1px solid #D4B896; border-radius: 8px; cursor: pointer; font-size: 0.88rem; color: #5C3A1E; background: #fff; transition: all 0.2s; text-align: center; }
+  .radio-option input[type="radio"]:checked + .radio-label { border-color: #E8A44A; background: #FDF3E3; color: #2C1A0E; font-weight: 500; }
+  .radio-price { display: block; font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #2C1A0E; margin-top: 0.2rem; }
+  .delivery-details { display: none; background: #FDF3E3; border: 1px solid #E8A44A44; border-radius: 8px; padding: 0.9rem 1rem; margin-top: 0.75rem; font-size: 0.85rem; color: #5C3A1E; line-height: 1.6; }
+  .delivery-details.visible { display: block; }
+  .delivery-details strong { color: #2C1A0E; }
+  .order-total { background: #2C1A0E; color: #FFF8F0; border-radius: 8px; padding: 0.9rem 1rem; margin-top: 0.5rem; display: none; }
+  .order-total.visible { display: flex; justify-content: space-between; align-items: center; }
+  .total-label { color: #C8A882; }
+  .total-amount { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #E8A44A; }
+  .submit-btn { width: 100%; padding: 0.9rem; background: #2C1A0E; color: #FFF8F0; border: none; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500; cursor: pointer; transition: background 0.2s, transform 0.1s; margin-top: 0.75rem; letter-spacing: 0.02em; }
+  .submit-btn:hover { background: #4A2C1A; }
+  .submit-btn:active { transform: scale(0.99); }
+  .confirmation { display: none; background: #F0F9F0; border: 1px solid #A8D5A2; border-radius: 12px; padding: 1.5rem; text-align: center; margin-top: 1rem; }
+  .confirmation.visible { display: block; }
+  .confirmation h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #2C1A0E; margin-bottom: 0.5rem; }
+  .confirmation p { font-size: 0.88rem; color: #4A6A48; line-height: 1.6; }
+  .contact-section { background: #F5EDE0; border-top: 1px solid #E8D5BC; }
+  .contact-section h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 1rem; color: #2C1A0E; }
+  .contact-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; font-size: 0.92rem; color: #5C3A1E; }
+  .contact-icon { width: 36px; height: 36px; background: #2C1A0E; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #E8A44A; font-size: 1rem; flex-shrink: 0; }
+  .contact-row a { color: #5C3A1E; text-decoration: none; border-bottom: 1px solid #C8A882; }
+  footer { background: #2C1A0E; text-align: center; padding: 1.5rem; font-size: 0.78rem; color: #8B6A4A; }
+  .fresh-note { background: #E8A44A; color: #2C1A0E; text-align: center; padding: 0.6rem; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+
+<div class="fresh-note">🥚 Farm-fresh eggs from Prescott Valley, AZ &nbsp;·&nbsp; Small flock, real hens, no shortcuts</div>
+
+<div class="hero">
+  <div class="egg-row">🥚 🐔 🥚</div>
+  <h1 class="site-name">The <em>Inked</em> Hen</h1>
+  <p class="tagline">Backyard eggs from our small flock in Prescott Valley</p>
+  <div class="badge-row">
+    <span class="badge">🪶 Salmon Faverolles</span>
+    <span class="badge">🦕 Turkens</span>
+    <span class="badge">🌈 Easter Egger</span>
+    <span class="badge">🐓 Cochins</span>
+    <span class="badge">🐓 Brahmas</span>
+  </div>
+</div>
+
+<div class="flock-intro">
+  <div class="section">
+    <h2>Meet the flock.</h2>
+    <p>Our small backyard flock eats well, lives outside, and lays eggs worth buying. We've got cream eggs, brown eggs, and blue-green eggs from breeds with serious personality. More variety is on the way as our younger birds grow in.</p>
+    <div class="flock-grid">
+      <div class="hen-card">
+        <div class="hen-emoji">🥚</div>
+        <div class="hen-name">Salmon Faverolles</div>
+        <div class="hen-breed">Cream eggs<br>Fluffy feet · Big personalities</div>
+      </div>
+      <div class="hen-card">
+        <div class="hen-emoji">🦕</div>
+        <div class="hen-name">Turkens</div>
+        <div class="hen-breed">Brown eggs<br>Bare necks · Surprisingly sweet</div>
+      </div>
+      <div class="hen-card">
+        <div class="hen-emoji">🌈</div>
+        <div class="hen-name">Easter Egger</div>
+        <div class="hen-breed">Blue-green eggs<br>The wildcard of the flock</div>
+      </div>
+      <div class="hen-card coming-soon">
+        <div class="hen-emoji">🐓</div>
+        <div class="hen-name">Cochin</div>
+        <div class="hen-breed">Brown eggs<br>Feathered feet · Gentle giant</div>
+        <div class="soon-pill">Coming soon</div>
+      </div>
+      <div class="hen-card coming-soon">
+        <div class="hen-emoji">🐓</div>
+        <div class="hen-name">Brahmas</div>
+        <div class="hen-breed">Brown eggs<br>Calm, cold-hardy, big birds</div>
+        <div class="soon-pill">Coming soon</div>
+      </div>
+      <div class="hen-card" style="display:flex; flex-direction:column; align-items:center; justify-content:center; background:#FDF3E3; border-color:#E8A44A44;">
+        <div style="font-size:1.5rem; margin-bottom:0.4rem;">🌱</div>
+        <div class="hen-name" style="font-size:0.8rem;">More on the way</div>
+        <div class="hen-breed">Flock growing · More eggs coming</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pricing-section">
+  <div class="section">
+    <h2>What you pay.</h2>
+    <div class="pricing-cards">
+      <div class="price-card">
+        <div class="price-label">Pickup · Prescott Valley</div>
+        <div class="price-amount">$5</div>
+        <div class="price-per">per dozen</div>
+      </div>
+      <div class="price-card featured">
+        <div class="price-label gold">Delivery · Prescott Valley only</div>
+        <div class="price-amount">$5</div>
+        <div class="price-per">per dozen + $5 delivery fee</div>
+        <div class="price-note">2 dozen minimum · $15 total to start</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="order-section">
+  <div class="section">
+    <h2>Place your order.</h2>
+    <p class="order-subhead">Submit your order and we'll confirm by text or email within 24 hours. No payment until pickup or delivery.</p>
+
+    <div id="order-form">
+      <div class="form-group">
+        <label for="name">Your name</label>
+        <input type="text" id="name" placeholder="First and last name">
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" placeholder="(928) 555-0000">
+      </div>
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="you@example.com">
+      </div>
+
+      <div class="form-group">
+        <label>Pickup or delivery?</label>
+        <div class="radio-group">
+          <div class="radio-option">
+            <input type="radio" id="pickup" name="fulfillment" value="pickup" checked>
+            <label class="radio-label" for="pickup">
+              Pickup
+              <span class="radio-price">$5/doz</span>
+            </label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="delivery" name="fulfillment" value="delivery">
+            <label class="radio-label" for="delivery">
+              Delivery
+              <span class="radio-price">$5/doz + $5</span>
+            </label>
+          </div>
+        </div>
+        <div class="delivery-details" id="delivery-note">
+          <strong>Prescott Valley only.</strong> 2 dozen minimum for delivery. A $5 delivery fee is added to your order total.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="quantity">How many dozen?</label>
+        <select id="quantity" onchange="updateTotal()">
+          <option value="1">1 dozen</option>
+          <option value="2">2 dozen</option>
+          <option value="3">3 dozen</option>
+          <option value="4">4 dozen</option>
+          <option value="5">5 dozen</option>
+          <option value="6+">6+ dozen (we'll confirm availability)</option>
+        </select>
+      </div>
+
+      <div class="order-total" id="order-total">
+        <span class="total-label">Estimated total</span>
+        <span class="total-amount" id="total-display">$5.00</span>
+      </div>
+
+      <div class="form-group" style="margin-top:1.1rem;">
+        <label for="notes">Anything else? (optional)</label>
+        <textarea id="notes" placeholder="Preferred pickup days, delivery address, questions..."></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="submitOrder()">Send my order 🥚</button>
+    </div>
+
+    <div class="confirmation" id="confirmation">
+      <h3>Order received! 🐔</h3>
+      <p>We'll text or email you within 24 hours to confirm your eggs are ready. Need to reach us sooner? Call or text <strong>(928) 925-9226</strong> or email <strong>theinkedhen@gmail.com</strong>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="contact-section">
+  <div class="section">
+    <h2>Get in touch.</h2>
+    <div class="contact-row">
+      <div class="contact-icon">📱</div>
+      <div>Call or text &nbsp;<a href="tel:9289259226">(928) 925-9226</a></div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-icon">✉️</div>
+      <div><a href="mailto:theinkedhen@gmail.com">theinkedhen@gmail.com</a></div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-icon">📍</div>
+      <div>Prescott Valley, AZ</div>
+    </div>
+  </div>
+</div>
+
+<footer>© The Inked Hen · Prescott Valley, AZ · A small flock doing their best</footer>
+
+<script>
+  const deliveryRadio = document.getElementById('delivery');
+  const deliveryNote = document.getElementById('delivery-note');
+  const quantitySelect = document.getElementById('quantity');
+  const totalBox = document.getElementById('order-total');
+  const totalDisplay = document.getElementById('total-display');
+
+  function updateTotal() {
+    const isDelivery = deliveryRadio.checked;
+    const qtyVal = quantitySelect.value;
+    if (qtyVal === '6+') {
+      totalBox.classList.add('visible');
+      totalDisplay.textContent = "We'll confirm";
+      return;
+    }
+    const qty = parseInt(qtyVal);
+    const total = (qty * 5) + (isDelivery ? 5 : 0);
+    totalBox.classList.add('visible');
+    totalDisplay.textContent = '$' + total.toFixed(2);
+  }
+
+  document.querySelectorAll('input[name="fulfillment"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+      if (this.value === 'delivery') {
+        deliveryNote.classList.add('visible');
+        if (parseInt(quantitySelect.value) < 2) quantitySelect.value = '2';
+        quantitySelect.options[0].disabled = true;
+      } else {
+        deliveryNote.classList.remove('visible');
+        quantitySelect.options[0].disabled = false;
+      }
+      updateTotal();
+    });
+  });
+
+  quantitySelect.addEventListener('change', updateTotal);
+
+  function submitOrder() {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const quantity = quantitySelect.value;
+    const fulfillment = document.querySelector('input[name="fulfillment"]:checked').value;
+    const notes = document.getElementById('notes').value.trim();
+
+    if (!name || !phone || !email) {
+      alert('Please fill in your name, phone, and email so we can reach you.');
+      return;
+    }
+    if (fulfillment === 'delivery' && parseInt(quantity) < 2) {
+      alert('Delivery requires a 2 dozen minimum.');
+      return;
+    }
+
+    const fee = fulfillment === 'delivery' ? ' + $5 delivery fee' : '';
+    const totalLine = quantity === '6+' ? 'TBD' : '$' + ((parseInt(quantity) * 5) + (fulfillment === 'delivery' ? 5 : 0)).toFixed(2);
+    const subject = encodeURIComponent(`Egg order from ${name}`);
+    const body = encodeURIComponent(`New egg order!\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nQuantity: ${quantity} dozen\nFulfillment: ${fulfillment}${fee}\nEstimated total: ${totalLine}${notes ? '\nNotes: ' + notes : ''}`);
+
+    window.location.href = `mailto:theinkedhen@gmail.com?subject=${subject}&body=${body}`;
+    document.getElementById('order-form').style.display = 'none';
+    document.getElementById('confirmation').classList.add('visible');
+  }
+</script>
+</body>
+</html>
