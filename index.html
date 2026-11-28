@@ -1,291 +1,313 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Inked Hen</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Inked Hen | Backyard Eggs in Prescott Valley, AZ</title>
+<meta name="description" content="Fresh backyard eggs from a small flock in Prescott Valley, AZ. Salmon Faverolles, Brahmas, and Cochin. Pickup or local delivery.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --green: #1C3A2A;
+    --green-mid: #2A5A3E;
+    --green-light: #E8F2EC;
+    --sage: #8BC4A2;
+    --sage-line: #C5DFD0;
+    --mint: #F5F9F6;
+    --coral: #E8847A;
+    --coral-dark: #C8635A;
+    --white: #fff;
+  }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'DM Sans', sans-serif; background: #F5F9F6; color: #1C3A2A; min-height: 100vh; }
-  .hero { background: #1C3A2A; color: #F5F9F6; padding: 3rem 2rem 2.5rem; text-align: center; position: relative; overflow: hidden; }
-  .hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 50%, #2A5A3E22 0%, transparent 50%), radial-gradient(circle at 80% 20%, #3A7A5222 0%, transparent 40%); }
-  .egg-row { font-size: 2rem; letter-spacing: 0.3rem; margin-bottom: 1rem; position: relative; }
-  .site-name { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 700; line-height: 1; position: relative; color: #F5F9F6; }
-  .site-name em { font-style: italic; color: #E8847A; }
-  .tagline { font-size: 1rem; color: #8BC4A2; margin-top: 0.75rem; letter-spacing: 0.05em; position: relative; }
-  .badge-row { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; position: relative; }
-  .badge { background: #ffffff18; border: 1px solid #ffffff28; border-radius: 999px; padding: 0.35rem 1rem; font-size: 0.8rem; color: #B8E4CC; letter-spacing: 0.03em; }
-  .badge.coral { background: #E8847A22; border-color: #E8847A66; color: #E8847A; }
-  .section { max-width: 680px; margin: 0 auto; padding: 2.5rem 1.5rem; }
-  .gwr-banner { background: #E8847A; color: #fff; padding: 0.9rem 1.5rem; text-align: center; }
-  .gwr-banner p { font-size: 0.88rem; font-weight: 500; }
-  .gwr-banner span { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; }
-  .story-section { background: #F5F9F6; border-bottom: 1px solid #C5DFD0; }
-  .story-section h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.75rem; color: #1C3A2A; }
-  .story-section p { color: #2A5A3E; line-height: 1.7; font-size: 0.95rem; margin-bottom: 0.75rem; }
-  .story-section p:last-child { margin-bottom: 0; }
-  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
-  .why-card { background: #fff; border: 1px solid #C5DFD0; border-radius: 12px; padding: 1rem; text-align: center; }
-  .why-icon { font-size: 1.6rem; margin-bottom: 0.5rem; }
-  .why-title { font-weight: 500; font-size: 0.85rem; color: #1C3A2A; margin-bottom: 0.3rem; }
-  .why-desc { font-size: 0.75rem; color: #4A7A5E; line-height: 1.5; }
-  .flock-section { background: #E8F2EC; border-bottom: 1px solid #C5DFD0; }
-  .flock-section h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.75rem; color: #1C3A2A; }
-  .flock-section p { color: #2A5A3E; line-height: 1.7; font-size: 0.95rem; margin-bottom: 1.25rem; }
-  .flock-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .hen-card { background: #fff; border: 1px solid #C5DFD0; border-radius: 12px; padding: 1rem; text-align: center; }
-  .hen-emoji { font-size: 2rem; margin-bottom: 0.4rem; }
-  .hen-name { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.85rem; color: #1C3A2A; font-weight: 400; }
-  .hen-breed { font-size: 0.72rem; color: #4A7A5E; margin-top: 0.2rem; line-height: 1.5; }
-  .pricing-section { background: #1C3A2A; color: #F5F9F6; }
-  .pricing-section h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.4rem; color: #F5F9F6; }
-  .pricing-sub { font-size: 0.85rem; color: #8BC4A2; margin-bottom: 1.25rem; }
-  .price-card { border: 1px solid #ffffff22; border-radius: 12px; padding: 1.25rem; background: #ffffff0a; max-width: 280px; }
-  .price-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #8BC4A2; margin-bottom: 0.5rem; }
-  .price-amount { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #F5F9F6; line-height: 1; }
-  .price-per { font-size: 0.8rem; color: #8BC4A2; margin-top: 0.25rem; }
-  .order-section { background: #F5F9F6; }
-  .order-section h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.4rem; color: #1C3A2A; }
-  .order-subhead { font-size: 0.88rem; color: #4A7A5E; margin-bottom: 1.5rem; }
-  .form-group { margin-bottom: 1.1rem; }
-  label { display: block; font-size: 0.82rem; font-weight: 500; color: #2A5A3E; margin-bottom: 0.4rem; letter-spacing: 0.02em; }
-  input, select, textarea { width: 100%; padding: 0.65rem 0.9rem; border: 1px solid #A8CEBC; border-radius: 8px; background: #fff; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: #1C3A2A; transition: border-color 0.2s; appearance: none; }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: #E8847A; box-shadow: 0 0 0 3px #E8847A22; }
-  textarea { resize: vertical; min-height: 80px; }
-  .order-total { background: #1C3A2A; color: #F5F9F6; border-radius: 8px; padding: 0.9rem 1rem; margin-top: 0.5rem; display: flex; justify-content: space-between; align-items: center; }
-  .total-label { color: #8BC4A2; }
-  .total-amount { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #E8847A; }
-  .submit-btn { width: 100%; padding: 0.9rem; background: #1C3A2A; color: #F5F9F6; border: none; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500; cursor: pointer; transition: background 0.2s, transform 0.1s; margin-top: 0.75rem; letter-spacing: 0.02em; }
-  .submit-btn:hover { background: #2A5A3E; }
-  .submit-btn:active { transform: scale(0.99); }
-  .confirmation { display: none; background: #E8F2EC; border: 1px solid #8BC4A2; border-radius: 12px; padding: 1.5rem; text-align: center; margin-top: 1rem; }
-  .confirmation.visible { display: block; }
-  .confirmation h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #1C3A2A; margin-bottom: 0.5rem; }
-  .confirmation p { font-size: 0.88rem; color: #2A5A3E; line-height: 1.6; }
-  .faq-section { background: #F5F9F6; border-top: 1px solid #C5DFD0; }
-  .faq-section h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 1.25rem; color: #1C3A2A; }
-  .faq-item { border-bottom: 1px solid #C5DFD0; padding: 1rem 0; }
-  .faq-item:last-child { border-bottom: none; }
-  .faq-q { font-weight: 500; font-size: 0.92rem; color: #1C3A2A; margin-bottom: 0.4rem; }
-  .faq-a { font-size: 0.88rem; color: #2A5A3E; line-height: 1.6; }
-  .contact-section { background: #E8F2EC; border-top: 1px solid #C5DFD0; }
-  .contact-section h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 1rem; color: #1C3A2A; }
-  .contact-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; font-size: 0.92rem; color: #2A5A3E; }
-  .contact-icon { width: 36px; height: 36px; background: #1C3A2A; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #E8847A; font-size: 1rem; flex-shrink: 0; }
-  .contact-row a { color: #2A5A3E; text-decoration: none; border-bottom: 1px solid #8BC4A2; }
-  footer { background: #1C3A2A; text-align: center; padding: 1.5rem; font-size: 0.78rem; color: #4A7A5E; }
-  .fresh-note { background: #E8847A; color: #fff; text-align: center; padding: 0.6rem; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--mint); color: var(--green); line-height: 1.6; font-size: 17px; }
+  h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.15; font-weight: 700; }
+  img { display: block; width: 100%; height: auto; }
+  a { color: var(--coral-dark); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* ── Hero ── */
+  .hero { position: relative; min-height: 78vh; display: flex; align-items: flex-end; color: var(--white);
+    background: url("images/banner.jpg") center 40% / cover no-repeat; }
+  @media (max-width: 700px) { .hero { background-image: url("images/flock-clover.jpg"); background-position: center 62%; } }
+  .hero::before { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(15,30,20,.15) 0%, rgba(15,30,20,.30) 45%, rgba(15,30,20,.82) 100%); }
+  .hero .wrap { position: relative; padding-bottom: 48px; width: 100%; }
+  .kicker { text-transform: uppercase; letter-spacing: .14em; font-size: 13px; font-weight: 600; opacity: .9; color: var(--sage); }
+  .hero h1 { font-size: clamp(44px, 9vw, 84px); margin: 6px 0 10px; color: var(--white); }
+  .hero h1 em { font-style: italic; color: var(--coral); }
+  .hero p { font-size: clamp(18px, 2.6vw, 22px); max-width: 560px; opacity: .95; }
+  .btn { display: inline-block; margin-top: 22px; background: var(--coral); color: var(--white); text-decoration: none;
+    font-weight: 700; padding: 14px 26px; border-radius: 999px; font-size: 17px; border: 0; cursor: pointer; font-family: inherit; }
+  .btn:hover { background: var(--coral-dark); }
+
+  section { padding: 64px 0; }
+  .eyebrow { color: var(--coral); text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  h2 { font-size: clamp(28px, 5vw, 40px); margin-bottom: 16px; }
+  .lead { color: var(--green-mid); max-width: 620px; }
+
+  /* ── Split rows ── */
+  .split { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 800px) { .split { grid-template-columns: 1fr 1fr; gap: 56px; } .split.flip .media { order: 2; } }
+  .media img { border-radius: 18px; box-shadow: 0 10px 30px rgba(20,50,30,.18); aspect-ratio: 4/5; object-fit: cover; }
+  .facts { list-style: none; margin-top: 20px; display: grid; gap: 12px; counter-reset: f; }
+  .facts li { counter-increment: f; padding-left: 44px; position: relative; color: var(--green-mid); }
+  .facts li::before { content: counter(f); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--green); color: var(--white); font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+
+  /* ── Photo gallery ── */
+  .girls { background: var(--green-light); border-top: 1px solid var(--sage-line); border-bottom: 1px solid var(--sage-line); }
+  .grid { display: grid; gap: 14px; margin-top: 28px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 800px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+  .grid figure { position: relative; overflow: hidden; border-radius: 14px; background: #cde; }
+  .grid img { aspect-ratio: 3/4; object-fit: cover; transition: transform .4s; }
+  .grid figure:hover img { transform: scale(1.04); }
+  .grid figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 10px; color: var(--white); font-size: 14px; font-weight: 600;
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,.65)); }
+  .grid .wide { grid-column: span 2; }
+  .grid .wide img { aspect-ratio: 3/2; }
+
+  /* ── Hen names ── */
+  .names-section { background: var(--mint); border-bottom: 1px solid var(--sage-line); }
+  .names-section h2 { margin-bottom: 6px; }
+  .names-section .sub { color: var(--green-mid); font-size: .92rem; margin-bottom: 1.5rem; }
+  .acronym-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+  .acronym-tile { background: var(--green); border-radius: 8px; padding: .5rem .75rem; text-align: center; min-width: 50px; }
+  .acronym-letter { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--coral); font-weight: 700; line-height: 1; }
+  .acronym-name { font-size: .58rem; color: var(--sage); margin-top: .2rem; white-space: nowrap; letter-spacing: .02em; }
+  .names-note { font-size: .82rem; color: var(--green-mid); font-style: italic; }
+
+  /* ── Record band ── */
+  .record { background: var(--green); color: var(--white); text-align: center; padding: 56px 0; }
+  .record .big { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(56px, 12vw, 96px); color: var(--coral); line-height: 1; }
+  .record h2 { color: var(--white); margin: 10px 0 8px; }
+  .record p { opacity: .85; max-width: 580px; margin: 0 auto; color: #c8e0d2; }
+  .record a { color: var(--coral); }
+
+  /* ── Pricing + form ── */
+  .order-section { background: var(--mint); }
+  .prices { display: grid; gap: 14px; margin: 24px 0 32px; }
+  @media (min-width: 600px) { .prices { grid-template-columns: 1fr 1fr; } }
+  .price { background: var(--white); border: 1px solid var(--sage-line); border-radius: 16px; padding: 22px; }
+  .price .amt { font-family: 'Playfair Display', serif; font-size: 38px; color: var(--coral); line-height: 1.1; }
+  .price .amt small { font-size: 16px; color: var(--green-mid); font-family: inherit; }
+  .price p { color: var(--green-mid); font-size: 15px; margin-top: 6px; }
+  form { background: var(--white); border: 1px solid var(--sage-line); border-radius: 18px; padding: 24px; display: grid; gap: 16px; max-width: 620px; }
+  label { font-weight: 500; font-size: 15px; display: block; margin-bottom: 6px; color: var(--green-mid); }
+  input, select, textarea { width: 100%; font: inherit; padding: 12px 14px; border: 1px solid var(--sage-line); border-radius: 10px; background: var(--mint); color: var(--green); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--coral); box-shadow: 0 0 0 3px #E8847A22; }
+  textarea { min-height: 90px; resize: vertical; }
+  .choice { display: flex; gap: 10px; }
+  .choice label { flex: 1; border: 1px solid var(--sage-line); border-radius: 10px; padding: 12px; text-align: center; cursor: pointer; margin: 0; background: var(--white); font-weight: 500; }
+  .choice input { display: none; }
+  .choice label:has(input:checked) { border-color: var(--coral); background: #fbeee6; color: var(--coral-dark); }
+  .min-note { font-size: 14px; color: var(--coral-dark); display: none; margin-top: 4px; }
+  .order-total { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--sage-line); padding-top: 14px; font-weight: 700; font-size: 19px; color: var(--green); }
+  .order-total span:last-child { font-family: 'Playfair Display', serif; color: var(--coral); }
+  .confirm { display: none; background: var(--green-light); border: 1px solid var(--sage); border-radius: 14px; padding: 20px; max-width: 620px; margin-top: 1rem; }
+  .confirm h3 { font-family: 'Playfair Display', serif; color: var(--green); margin-bottom: .4rem; }
+  .confirm p { font-size: .9rem; color: var(--green-mid); line-height: 1.6; }
+
+  /* ── Contact + footer ── */
+  .contact-section { background: var(--green-light); border-top: 1px solid var(--sage-line); }
+  .contact-list { display: grid; gap: 10px; margin-top: 12px; }
+  .contact-list div { font-size: .95rem; color: var(--green-mid); }
+  .contact-list a { color: var(--green-mid); border-bottom: 1px solid var(--sage); text-decoration: none; }
+  footer { background: var(--green); text-align: center; color: var(--sage); font-size: 14px; padding: 30px 20px 40px; }
+
+  /* ── Fresh strip ── */
+  .fresh-strip { background: var(--coral); color: var(--white); text-align: center; padding: .6rem 1rem; font-size: .82rem; font-weight: 500; letter-spacing: .04em; }
+
   @media (max-width: 540px) {
-    .why-grid, .flock-grid { grid-template-columns: 1fr; }
-    .badge-row { gap: 0.5rem; }
+    .acronym-tile { min-width: 44px; }
   }
 </style>
 </head>
 <body>
 
-<div class="fresh-note">🥚 Farm-fresh eggs from Prescott Valley, AZ &nbsp;·&nbsp; Small flock, real hens, no shortcuts</div>
+<div class="fresh-strip">🥚 Farm-fresh eggs from Prescott Valley, AZ &nbsp;·&nbsp; Small flock, real hens, no shortcuts</div>
 
-<div class="hero">
-  <div class="egg-row">🥚 🐔 🥚</div>
-  <h1 class="site-name">The <em>Inked</em> Hen</h1>
-  <p class="tagline">Backyard eggs from our small flock in Prescott Valley</p>
-  <div class="badge-row">
-    <span class="badge">🪶 Salmon Faverolles</span>
-    <span class="badge">🐓 Brahmas</span>
-    <span class="badge">🐓 Cochin</span>
-    <span class="badge coral">🏆 Guinness World Record</span>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Prescott Valley, Arizona</div>
+    <h1>The <em>Inked</em> Hen</h1>
+    <p>Fresh eggs from a small backyard flock. Collected daily, sold by the dozen.</p>
+    <a class="btn" href="#order">Order eggs</a>
   </div>
-</div>
+</header>
 
-<div class="gwr-banner">
-  <p>🏆 &nbsp;<span>Guinness World Record holder</span> &nbsp;· Most chicken tattoos on one body — because we take chickens seriously around here.</p>
-</div>
-
-<div class="story-section">
-  <div class="section">
-    <h2>Who we are.</h2>
-    <p>Four years of backyard chicken keeping in Prescott Valley. We started with a small flock and never looked back. Our hens have names, personalities, and an embarrassing amount of square footage compared to most basic backyard birds.</p>
-    <p>The owner holds a Guinness World Record for the most chicken tattoos on one body — 43, all on one leg. This is not a hobby. This is a lifestyle.</p>
-    <div class="why-grid">
-      <div class="why-card">
-        <div class="why-icon">🌞</div>
-        <div class="why-title">Out on the property daily</div>
-        <div class="why-desc">Our girls forage on our property every day, the way chickens are supposed to.</div>
-      </div>
-      <div class="why-card">
-        <div class="why-icon">❄️</div>
-        <div class="why-title">Year-round eggs</div>
-        <div class="why-desc">Faverolles, Brahmas, and Cochins are all cold-hardy. We lay through Prescott Valley winters.</div>
-      </div>
-      <div class="why-card">
-        <div class="why-icon">🤝</div>
-        <div class="why-title">Know your farmer</div>
-        <div class="why-desc">You know exactly where your eggs come from and who's raising the hens.</div>
-      </div>
+<section>
+  <div class="wrap split">
+    <div class="media"><img src="images/hen-clover.jpg" alt="Salmon Faverolles hen eating clover in the yard" loading="lazy"></div>
+    <div>
+      <div class="eyebrow">The eggs</div>
+      <h2>Eggs from hens you can actually meet.</h2>
+      <p class="lead">Our girls spend their days foraging on the property, dust bathing, and bossing each other around. That shows up in the eggs.</p>
+      <ol class="facts">
+        <li>Collected every day, never sitting in a warehouse.</li>
+        <li>Mixed colors and sizes, the way backyard eggs come.</li>
+        <li>Layer feed, kitchen greens, and all the bugs they can catch.</li>
+      </ol>
     </div>
   </div>
-</div>
+</section>
 
-<div class="flock-section">
-  <div class="section">
-    <h2>Meet the ladies.</h2>
-    <p>A calm, loving flock. No drama. Good eggs.</p>
-    <div class="flock-grid">
-      <div class="hen-card">
-        <div class="hen-emoji">🪶</div>
-        <div class="hen-name">Salmon Faverolles</div>
-        <div class="hen-breed">Cream eggs<br>Fluffy feet · Cold-hardy · Big personalities</div>
-      </div>
-      <div class="hen-card">
-        <div class="hen-emoji">🐓</div>
-        <div class="hen-name">Brahmas</div>
-        <div class="hen-breed">Brown eggs<br>Calm · Cold-hardy · Big birds</div>
-      </div>
-      <div class="hen-card">
-        <div class="hen-emoji">🐓</div>
-        <div class="hen-name">Cochin</div>
-        <div class="hen-breed">Brown eggs<br>Feathered feet · Gentle giant</div>
-      </div>
+<section class="girls">
+  <div class="wrap">
+    <div class="eyebrow">Meet the girls</div>
+    <h2>The flock.</h2>
+    <p class="lead">Salmon Faverolles, Brahmas, and a Cochin. Fluffy feet, beards, and opinions.</p>
+    <div class="grid">
+      <figure><img src="images/hen-faceon.jpg" alt="Faverolles hen looking straight at the camera" loading="lazy"><figcaption>Supervisor on duty</figcaption></figure>
+      <figure><img src="images/hen-sheshed.jpg" alt="Hen in front of the She Shed coop" loading="lazy"><figcaption>Home sweet She Shed</figcaption></figure>
+      <figure><img src="images/hen-tub.jpg" alt="Two hens by the water trough" loading="lazy"><figcaption>Always asking for snacks</figcaption></figure>
+      <figure><img src="images/hen-weeds.jpg" alt="Young hen foraging in the weeds" loading="lazy"><figcaption>Bug patrol</figcaption></figure>
+      <figure class="wide"><img src="images/flock-fence.jpg" alt="Group of hens foraging along the fence" loading="lazy"><figcaption>Afternoon forage</figcaption></figure>
+      <figure class="wide"><img style="object-position:center 30%" src="images/chick.jpg" alt="Young chick getting its first feathers" loading="lazy"><figcaption>Where it all starts</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<section class="names-section">
+  <div class="wrap">
+    <div class="eyebrow">The roster</div>
+    <h2>Our girls have names.</h2>
+    <p class="sub">Every single one. Because that's how we do it around here.</p>
+    <div class="acronym-row">
+      <div class="acronym-tile"><div class="acronym-letter">B</div><div class="acronym-name">Beatrice</div></div>
+      <div class="acronym-tile"><div class="acronym-letter">E</div><div class="acronym-name">Eunice</div></div>
+      <div class="acronym-tile"><div class="acronym-letter">S</div><div class="acronym-name">Shit Stain</div></div>
+      <div class="acronym-tile"><div class="acronym-letter">T</div><div class="acronym-name">Tallulah</div></div>
+      <div class="acronym-tile"><div class="acronym-letter">E</div><div class="acronym-name">Edna</div></div>
+      <div class="acronym-tile"><div class="acronym-letter">G</div><div class="acronym-name">Gertrude</div></div>
+      <div class="acronym-tile"><div class="acronym-letter">G</div><div class="acronym-name">Gladys</div></div>
+      <div class="acronym-tile"><div class="acronym-letter">S</div><div class="acronym-name">Sylvia</div></div>
+      <div class="acronym-tile"><div class="acronym-letter">I</div><div class="acronym-name">Ida</div></div>
+      <div class="acronym-tile"><div class="acronym-letter">N</div><div class="acronym-name">Nora</div></div>
+      <div class="acronym-tile"><div class="acronym-letter">T</div><div class="acronym-name">Thelma</div></div>
+      <div class="acronym-tile"><div class="acronym-letter">O</div><div class="acronym-name">Opal</div></div>
+      <div class="acronym-tile"><div class="acronym-letter">W</div><div class="acronym-name">Winifred</div></div>
+      <div class="acronym-tile"><div class="acronym-letter">N</div><div class="acronym-name">Nell</div></div>
+    </div>
+    <p class="names-note">B·E·S·T &nbsp;E·G·G·S &nbsp;I·N &nbsp;T·O·W·N — and yes, one of them is really named Shit Stain. She earned it.</p>
+  </div>
+</section>
+
+<div class="record">
+  <div class="wrap">
+    <div class="big">43</div>
+    <h2>Chicken tattoos. One leg. A world record.</h2>
+    <p>The Inked Hen is run by Ashley Wood, holder of the Guinness World Records title for most tattoos of chickens on the body (female) — 43 total, achieved in Prescott Valley on March 14, 2026. Yes, that's where the name comes from.
+      <a href="https://www.guinnessworldrecords.com/news/2026/9/chicken-obsessed-american-woman-breaks-record-with-dozens-of-im-peck-able-bird-tattoos" target="_blank" rel="noopener">Read the story.</a></p>
   </div>
 </div>
 
-<div class="pricing-section">
-  <div class="section">
-    <h2>What you pay.</h2>
-    <p class="pricing-sub">Pickup only · Prescott Valley</p>
-    <div class="price-card">
-      <div class="price-label">Farm fresh eggs</div>
-      <div class="price-amount">$5</div>
-      <div class="price-per">per dozen · pickup only</div>
+<section class="order-section" id="order">
+  <div class="wrap">
+    <div class="eyebrow">Order</div>
+    <h2>Get some eggs.</h2>
+    <div class="prices">
+      <div class="price"><div class="amt">$5 <small>/ dozen</small></div><p><strong>Pickup</strong> in Prescott Valley. We'll text you when they're ready.</p></div>
+      <div class="price"><div class="amt">+$5 <small>delivery</small></div><p><strong>Delivery</strong> in Prescott Valley only. 2 dozen minimum.</p></div>
     </div>
-  </div>
-</div>
 
-<div class="order-section">
-  <div class="section">
-    <h2>Place your order.</h2>
-    <p class="order-subhead">Submit your order and we'll confirm by text or email within 24 hours. No payment until pickup.</p>
-
-    <div id="order-form">
-      <div class="form-group">
-        <label for="name">Your name</label>
-        <input type="text" id="name" placeholder="First and last name">
+    <form id="orderForm" onsubmit="return submitOrder(event)">
+      <div>
+        <label for="name">Name</label>
+        <input id="name" placeholder="First and last name" required>
       </div>
-      <div class="form-group">
-        <label for="phone">Phone number</label>
-        <input type="tel" id="phone" placeholder="(928) 555-0000">
+      <div>
+        <label for="phone">Phone</label>
+        <input id="phone" type="tel" placeholder="(928) 555-0000" required>
       </div>
-      <div class="form-group">
-        <label for="email">Email address</label>
-        <input type="email" id="email" placeholder="you@example.com">
+      <div>
+        <label>Pickup or delivery?</label>
+        <div class="choice">
+          <label><input type="radio" name="method" value="Pickup" checked><span>Pickup</span></label>
+          <label><input type="radio" name="method" value="Delivery"><span>Delivery (+$5)</span></label>
+        </div>
       </div>
-      <div class="form-group">
-        <label for="quantity">How many dozen?</label>
-        <select id="quantity" onchange="updateTotal()">
-          <option value="1">1 dozen — $5</option>
-          <option value="2">2 dozen — $10</option>
-          <option value="3">3 dozen — $15</option>
-          <option value="4">4 dozen — $20</option>
-          <option value="5">5 dozen — $25</option>
-          <option value="6+">6+ dozen (we'll confirm availability)</option>
+      <div>
+        <label for="qty">How many dozen?</label>
+        <select id="qty">
+          <option value="1">1 dozen</option>
+          <option value="2">2 dozen</option>
+          <option value="3">3 dozen</option>
+          <option value="4">4 dozen</option>
+          <option value="5">5 dozen</option>
+          <option value="6+">6 or more (we'll confirm availability)</option>
         </select>
+        <p class="min-note" id="minNote">Delivery needs at least 2 dozen — bumped you up.</p>
       </div>
-
-      <div class="order-total" id="order-total">
-        <span class="total-label">Estimated total</span>
-        <span class="total-amount" id="total-display">$5.00</span>
+      <div>
+        <label for="notes">Notes (optional)</label>
+        <textarea id="notes" placeholder="Best pickup days, delivery address, standing weekly order interest, questions"></textarea>
       </div>
-
-      <div class="form-group" style="margin-top:1.1rem;">
-        <label for="notes">Anything else? (optional)</label>
-        <textarea id="notes" placeholder="Preferred pickup days, standing weekly order interest, questions..."></textarea>
+      <div class="order-total">
+        <span>Estimated total</span>
+        <span id="total">$5</span>
       </div>
+      <button class="btn" type="submit" style="margin-top:0">Send my order 🥚</button>
+    </form>
 
-      <button class="submit-btn" onclick="submitOrder()">Send my order 🥚</button>
-    </div>
-
-    <div class="confirmation" id="confirmation">
-      <h3>Order received! 🐔</h3>
-      <p>We'll text or email you within 24 hours to confirm your eggs are ready. Need to reach us sooner? Call or text <strong>(928) 925-9226</strong> or email <strong>theinkedhen@gmail.com</strong>.</p>
+    <div class="confirm" id="confirm">
+      <h3>Order started. 🐔</h3>
+      <p>Your email app should open with the order filled in. Hit send and we'll text you within 24 hours to confirm. No email app? Call or text <a href="tel:9289259226">(928) 925-9226</a>.</p>
     </div>
   </div>
-</div>
+</section>
 
-<div class="faq-section">
-  <div class="section">
-    <h2>Common questions.</h2>
-    <div class="faq-item">
-      <div class="faq-q">Are the eggs washed?</div>
-      <div class="faq-a">No. We remove large debris but do not wash the eggs before they go out. This preserves the natural protective bloom on the shell. They are refrigerated and should stay refrigerated once you bring them home.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">How long do fresh eggs keep?</div>
-      <div class="faq-a">Refrigerated, farm-fresh eggs keep 4 to 5 weeks easily — often longer than what you'd buy at the store because they're not sitting in a warehouse first.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">Can I set up a standing weekly order?</div>
-      <div class="faq-a">Yes, and we love repeat customers. Just mention it in your order notes or shoot us a text and we'll work something out.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">What do your eggs look like?</div>
-      <div class="faq-a">Cream-colored eggs from the Faverolles and brown eggs from the Brahmas and Cochin. Every carton is a little mix of the flock.</div>
-    </div>
-  </div>
-</div>
-
-<div class="contact-section">
-  <div class="section">
+<section class="contact-section">
+  <div class="wrap">
     <h2>Get in touch.</h2>
-    <div class="contact-row">
-      <div class="contact-icon">📱</div>
-      <div>Call or text &nbsp;<a href="tel:9289259226">(928) 925-9226</a></div>
-    </div>
-    <div class="contact-row">
-      <div class="contact-icon">✉️</div>
-      <div><a href="mailto:theinkedhen@gmail.com">theinkedhen@gmail.com</a></div>
-    </div>
-    <div class="contact-row">
-      <div class="contact-icon">📍</div>
+    <div class="contact-list">
+      <div>Call or text <a href="tel:9289259226">(928) 925-9226</a></div>
+      <div>Email <a href="mailto:theinkedhen@gmail.com">theinkedhen@gmail.com</a></div>
       <div>Prescott Valley, AZ</div>
     </div>
   </div>
-</div>
+</section>
 
-<footer>© The Inked Hen · Prescott Valley, AZ · A small flock doing their best</footer>
+<footer>© The Inked Hen · Prescott Valley, AZ · A small flock doing their best.</footer>
 
 <script>
-  const quantitySelect = document.getElementById('quantity');
-  const totalDisplay = document.getElementById('total-display');
+  const qty = document.getElementById('qty');
+  const totalEl = document.getElementById('total');
+  const note = document.getElementById('minNote');
+  const method = () => document.querySelector('input[name="method"]:checked').value;
 
-  function updateTotal() {
-    const val = quantitySelect.value;
-    if (val === '6+') { totalDisplay.textContent = "We'll confirm"; return; }
-    totalDisplay.textContent = '$' + (parseInt(val) * 5).toFixed(2);
+  function update() {
+    const delivery = method() === 'Delivery';
+    if (delivery && qty.value === '1') {
+      qty.value = '2';
+      note.style.display = 'block';
+    } else if (!delivery) {
+      note.style.display = 'none';
+    }
+    if (qty.value === '6+') { totalEl.textContent = "We'll confirm"; return; }
+    totalEl.textContent = '$' + (parseInt(qty.value) * 5 + (delivery ? 5 : 0));
   }
 
-  quantitySelect.addEventListener('change', updateTotal);
+  qty.addEventListener('change', update);
+  document.querySelectorAll('input[name="method"]').forEach(r => r.addEventListener('change', update));
 
-  function submitOrder() {
-    const name = document.getElementById('name').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const quantity = quantitySelect.value;
-    const notes = document.getElementById('notes').value.trim();
-
-    if (!name || !phone || !email) {
-      alert('Please fill in your name, phone, and email so we can reach you.');
-      return;
-    }
-
-    const totalLine = quantity === '6+' ? 'TBD' : '$' + (parseInt(quantity) * 5).toFixed(2);
-    const subject = encodeURIComponent(`Egg order from ${name}`);
-    const body = encodeURIComponent(`New egg order!\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nQuantity: ${quantity} dozen\nEstimated total: ${totalLine}${notes ? '\nNotes: ' + notes : ''}`);
-
-    window.location.href = `mailto:theinkedhen@gmail.com?subject=${subject}&body=${body}`;
-    document.getElementById('order-form').style.display = 'none';
-    document.getElementById('confirmation').classList.add('visible');
+  function submitOrder(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const notes = document.getElementById('notes').value;
+    const lines = [
+      'Name: ' + name,
+      'Phone: ' + phone,
+      'Method: ' + method(),
+      'Quantity: ' + qty.options[qty.selectedIndex].text,
+      'Estimated total: ' + totalEl.textContent,
+      notes ? 'Notes: ' + notes : ''
+    ].filter(Boolean).join('\n');
+    window.location.href = 'mailto:theinkedhen@gmail.com?subject=' + encodeURIComponent('Egg order from ' + name) + '&body=' + encodeURIComponent(lines);
+    document.getElementById('orderForm').style.display = 'none';
+    document.getElementById('confirm').style.display = 'block';
+    return false;
   }
 </script>
 </body>
