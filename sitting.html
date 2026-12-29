@@ -155,7 +155,8 @@
   .menu .wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; }
   .menu a { color: var(--white); text-decoration: none; font-weight: 700; font-size: 16px; padding: 12px 14px; border-bottom: 3px solid transparent; }
   .menu a:hover, .menu a[aria-current] { border-bottom-color: var(--coral); }
-  @media (max-width: 480px) { .menu .wrap { gap: 0; padding: 0 6px; flex-wrap: nowrap; } .menu a { font-size: 15px; padding: 12px 9px; white-space: nowrap; } }
+  @media (max-width: 480px) { .menu .wrap { gap: 0; padding: 0 6px; flex-wrap: nowrap; } .menu a { font-size: 14px; padding: 12px 6px; white-space: nowrap; } }
+  .lead.more { margin-top: .85rem; }
   .hero.short { min-height: 400px; }
   .hero.short h1 { font-size: clamp(38px, 7vw, 64px); }
   .help-section { background: var(--white); border-top: 1px solid var(--sage-line); }
@@ -167,6 +168,7 @@
   .hero.short { overflow: hidden; min-height: 460px; }
   .hero.short .wrap { padding-bottom: 136px; }
   .hero.short { background-color: #14281D; }
+  .hero.short h1 { max-width: 600px; }
   .hero.short h1 em { color: #FFB3AA; }
   .hero.short .kicker { color: #DDF0E4; opacity: 1; }
   .hero.short::before { background: linear-gradient(180deg, rgba(15,30,20,.05) 0%, rgba(15,30,20,.55) 50%, rgba(15,30,20,.85) 100%); }
@@ -181,18 +183,34 @@
   .hen .leg { transform-origin: 56px 82px; animation: step .6s ease-in-out infinite alternate; }
   .hen .leg.b { animation-direction: alternate-reverse; }
   .hen .broom { transform-origin: 66px 62px; animation: sweep .6s ease-in-out infinite alternate; }
-  @keyframes stroll { from { transform: translateX(-150px); } to { transform: translateX(calc(100vw + 20px)); } }
+  @keyframes stroll { from { transform: translateX(-160px); } to { transform: translateX(calc(100vw + 100px)); } }
   @keyframes bob { 50% { transform: translateY(-3px); } }
   @keyframes nod { 50% { transform: translateX(4px) rotate(4deg); } }
   @keyframes step { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
   @keyframes sweep { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
   @media (prefers-reduced-motion: reduce) { .hen { left: 20px; } .hen, .hen * { animation: none !important; } }
+
+  /* ── Section colors: change these to recolor the site ── */
+  :root { --butter: #FFEFC2; --blush: #F9D9D2; --leaf: #C9E4D3; --sky: #D9EAF0; }
+  section { border: 0 !important; }
+  .c-butter { background: var(--butter) !important; }
+  .c-blush { background: var(--blush) !important; }
+  .c-leaf { background: var(--leaf) !important; }
+  .c-sky { background: var(--sky) !important; }
+  section .eyebrow { color: #A03F36; }
+  section .lead, section .coop-note, section .sub { color: #24493A; }
+  section .price { background: var(--white) !important; }
+  .coop-table { background: var(--white); border-radius: 14px; overflow: hidden; }
+  .coop-table th, .coop-table td { padding-left: 14px; }
+  .coop-table tr:last-child td { border-bottom: 0; }
+  .contact-section a { color: #8E352D; }
 </style>
 </head>
 <body>
 
 <nav class="menu" aria-label="Main"><div class="wrap">
   <a href="index.html">Eggs</a>
+  <a href="about.html">About</a>
   <a href="coop.html">Coop cleaning</a>
   <a href="sitting.html" aria-current="page">Chicken sitting</a>
 </div></nav>
@@ -227,7 +245,7 @@
 <!-- ==============================
      CHICKEN SITTING
      ============================== -->
-<section class="sitting-section" id="sitting">
+<section class="sitting-section c-blush" id="sitting">
   <div class="wrap">
 
     <form id="sitForm" onsubmit="return submitSitting(event)">
@@ -276,7 +294,7 @@
   </div>
 </section>
 
-<section class="contact-section">
+<section class="contact-section c-sky">
   <div class="wrap">
     <h2>Get in touch.</h2>
     <div class="contact-list">

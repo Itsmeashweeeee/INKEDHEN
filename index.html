@@ -155,21 +155,38 @@
   .menu .wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; }
   .menu a { color: var(--white); text-decoration: none; font-weight: 700; font-size: 16px; padding: 12px 14px; border-bottom: 3px solid transparent; }
   .menu a:hover, .menu a[aria-current] { border-bottom-color: var(--coral); }
-  @media (max-width: 480px) { .menu .wrap { gap: 0; padding: 0 6px; flex-wrap: nowrap; } .menu a { font-size: 15px; padding: 12px 9px; white-space: nowrap; } }
+  @media (max-width: 480px) { .menu .wrap { gap: 0; padding: 0 6px; flex-wrap: nowrap; } .menu a { font-size: 14px; padding: 12px 6px; white-space: nowrap; } }
+  .lead.more { margin-top: .85rem; }
   .hero.short { min-height: 400px; }
   .hero.short h1 { font-size: clamp(38px, 7vw, 64px); }
   .help-section { background: var(--white); border-top: 1px solid var(--sage-line); }
   .help-section .prices { margin: 28px 0 0; }
   .help-section .price { background: var(--mint); }
   .help-section .price h3 { font-size: 24px; margin-bottom: 6px; }
+
+  /* ── Section colors: change these to recolor the site ── */
+  :root { --butter: #FFEFC2; --blush: #F9D9D2; --leaf: #C9E4D3; --sky: #D9EAF0; }
+  section { border: 0 !important; }
+  .c-butter { background: var(--butter) !important; }
+  .c-blush { background: var(--blush) !important; }
+  .c-leaf { background: var(--leaf) !important; }
+  .c-sky { background: var(--sky) !important; }
+  section .eyebrow { color: #A03F36; }
+  section .lead, section .coop-note, section .sub { color: #24493A; }
+  section .price { background: var(--white) !important; }
+  .coop-table { background: var(--white); border-radius: 14px; overflow: hidden; }
+  .coop-table th, .coop-table td { padding-left: 14px; }
+  .coop-table tr:last-child td { border-bottom: 0; }
+  .contact-section a { color: #8E352D; }
 </style>
 </head>
 <body>
 
-<div class="fresh-strip">🥚 Real eggs from real hens — collected this morning in Prescott Valley.</div>
+<div class="fresh-strip">🥚 Backyard eggs from Prescott Valley. $5 a dozen, pickup only.</div>
 
 <nav class="menu" aria-label="Main"><div class="wrap">
   <a href="index.html" aria-current="page">Eggs</a>
+  <a href="about.html">About</a>
   <a href="coop.html">Coop cleaning</a>
   <a href="sitting.html">Chicken sitting</a>
 </div></nav>
@@ -178,83 +195,25 @@
   <div class="wrap">
     <div class="kicker">Prescott Valley, Arizona</div>
     <h1>The <em>Inked</em> Hen</h1>
-    <p>Hi, I'm Ashley — the crazy chicken lady of Prescott Valley. These are my girls' eggs.</p>
+    <p>Hi, I'm Ashley, the crazy chicken lady of Prescott Valley. These are my girls' eggs.</p>
     <a class="btn" href="#order">Order eggs</a>
     <a class="btn btn-outline" href="coop.html">Coop cleaning</a>
     <a class="btn btn-outline" href="sitting.html">Chicken sitting</a>
   </div>
 </header>
 
-<section>
+<section class="c-butter">
   <div class="wrap split">
     <div class="media"><img src="hen-clover.jpg" alt="Salmon Faverolles hen eating clover in the yard" loading="lazy"></div>
     <div>
-      <div class="eyebrow">The story</div>
-      <h2>I used to be afraid of chickens.</h2>
-      <p class="lead">True story. Before Prescott Valley, I had a small hobby farm in New River with all kinds of animals — but the birds ended up being my favorites once I got over the fear. Life got messy, the first marriage didn't work out, and somewhere in that chaos I met Rob. When we moved up to PV and things finally started feeling settled again, I asked him for chickens. He rolled his eyes and let me do what I wanted.</p>
-      <p class="lead" style="margin-top:.85rem;">Best decision he ever made. My life is still chaotic most of the time. My backyard and my ladies are where I go to breathe.</p>
+      <h2>I used to be scared of birds.</h2>
+      <p class="lead">Now I have a backyard full of them, they all have names, and I hold a Guinness World Record for chicken tattoos.</p>
+      <a class="btn" href="about.html">About me and the chickens</a>
     </div>
   </div>
 </section>
 
-<section class="girls">
-  <div class="wrap">
-    <div class="eyebrow">Meet the girls</div>
-    <h2>The flock.</h2>
-    <p class="lead">Salmon Faverolles, Brahmas, and a Cochin. They have fluffy feet, beards, full personalities, and absolutely no interest in your personal space.</p>
-    <div class="grid">
-      <figure><img src="hen-faceon.jpg" alt="Faverolles hen looking straight at the camera" loading="lazy"><figcaption>Supervisor on duty</figcaption></figure>
-      <figure><img src="hen-sheshed.jpg" alt="Hen in front of the She Shed coop" loading="lazy"><figcaption>Home sweet She Shed</figcaption></figure>
-      <figure><img src="hen-tub.jpg" alt="Two hens by the water trough" loading="lazy"><figcaption>Always asking for snacks</figcaption></figure>
-      <figure><img src="hen-weeds.jpg" alt="Young hen foraging in the weeds" loading="lazy"><figcaption>Bug patrol</figcaption></figure>
-      <figure class="wide"><img src="flock-fence.jpg" alt="Group of hens foraging along the fence" loading="lazy"><figcaption>Afternoon forage</figcaption></figure>
-      <figure class="wide"><img style="object-position:center 30%" src="chick.jpg" alt="Young chick getting its first feathers" loading="lazy"><figcaption>Where it all starts</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="names-section">
-  <div class="wrap">
-    <div class="eyebrow">The roster</div>
-    <h2>Our girls have names.</h2>
-    <p class="sub">Every single one. If you're buying eggs from someone whose hens don't have names, that's between you and them.</p>
-    <div class="acronym-row">
-      <div class="acronym-tile"><div class="acronym-letter">B</div><div class="acronym-name">Beatrice</div></div>
-      <div class="acronym-tile"><div class="acronym-letter">E</div><div class="acronym-name">Eunice</div></div>
-      <div class="acronym-tile"><div class="acronym-letter">S</div><div class="acronym-name">Shit Stain</div></div>
-      <div class="acronym-tile"><div class="acronym-letter">T</div><div class="acronym-name">Tallulah</div></div>
-      <div class="acronym-tile"><div class="acronym-letter">E</div><div class="acronym-name">Edna</div></div>
-      <div class="acronym-tile"><div class="acronym-letter">G</div><div class="acronym-name">Gertrude</div></div>
-      <div class="acronym-tile"><div class="acronym-letter">G</div><div class="acronym-name">Gladys</div></div>
-      <div class="acronym-tile"><div class="acronym-letter">S</div><div class="acronym-name">Sylvia</div></div>
-      <div class="acronym-tile"><div class="acronym-letter">I</div><div class="acronym-name">Ida</div></div>
-      <div class="acronym-tile"><div class="acronym-letter">N</div><div class="acronym-name">Nora</div></div>
-      <div class="acronym-tile"><div class="acronym-letter">T</div><div class="acronym-name">Thelma</div></div>
-      <div class="acronym-tile"><div class="acronym-letter">O</div><div class="acronym-name">Opal</div></div>
-      <div class="acronym-tile"><div class="acronym-letter">W</div><div class="acronym-name">Winifred</div></div>
-      <div class="acronym-tile"><div class="acronym-letter">N</div><div class="acronym-name">Nell</div></div>
-    </div>
-    <p class="names-note">B·E·S·T &nbsp;E·G·G·S &nbsp;I·N &nbsp;T·O·W·N — and yes, one of them is really named Shit Stain. She earned it.</p>
-  </div>
-</section>
-
-<div class="record">
-  <div class="wrap">
-    <div class="record-inner">
-      <div class="record-photo">
-        <img src="gwr.jpg.jpg" alt="Ashley Wood — Guinness World Record holder for most chicken tattoos on the body">
-      </div>
-      <div class="record-text">
-        <div class="big">43</div>
-        <h2>Chicken tattoos. One leg. A world record.</h2>
-        <p>Someone in my family mentioned they knew a person who held the Guinness World Record for the most insect tattoos. I had just gotten my first chicken tattoo on my upper leg and thought — wait. Almost two years of planning, appointments, and money later, I'm the official Guinness World Records holder for most tattoos of chickens on the body (female). 43 total. March 14, 2026, right here in Prescott Valley.</p>
-        <p style="margin-top:.85rem;">Not all of them are colored in yet — and that's exactly how I like it. There's always more room. People may think I'm weird, and I am completely okay with being the crazy chicken lady of PV. &nbsp;<a href="https://www.guinnessworldrecords.com/news/2026/9/chicken-obsessed-american-woman-breaks-record-with-dozens-of-im-peck-able-bird-tattoos" target="_blank" rel="noopener">Read the story.</a></p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<section class="order-section" id="order">
+<section class="order-section c-leaf" id="order">
   <div class="wrap">
     <div class="eyebrow">Order</div>
     <h2>Get some eggs.</h2>
@@ -270,7 +229,7 @@
     <div class="stock-wrap">
       <span class="stock-badge available">
         <span class="stock-dot"></span>
-        Available now — order below
+        Available now, order below
       </span>
     </div>
 
@@ -312,7 +271,7 @@
   </div>
 </section>
 
-<section class="help-section">
+<section class="help-section c-blush">
   <div class="wrap">
     <div class="eyebrow">Got your own chickens?</div>
     <h2>I can help with those too.</h2>
@@ -323,7 +282,7 @@
   </div>
 </section>
 
-<section class="contact-section">
+<section class="contact-section c-sky">
   <div class="wrap">
     <h2>Get in touch.</h2>
     <div class="contact-list">
